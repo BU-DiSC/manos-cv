@@ -54,7 +54,8 @@ a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 2
   border: 1px solid var(--rule); border-radius: 999px; padding: 6px 12px; cursor: pointer;
 }
 .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
-.stat { font-family: var(--sans); font-size: 13px; color: var(--muted); background: var(--chip); padding: 6px 12px; border-radius: 999px; }
+.stat { font-family: var(--sans); font-size: 13px; color: var(--muted); background: var(--chip); padding: 6px 12px; border-radius: 999px; text-decoration: none; }
+a.stat:hover { color: var(--accent); }
 
 /* layout */
 .layout { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 48px; padding-top: 32px; padding-bottom: 64px; }

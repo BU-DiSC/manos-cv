@@ -352,7 +352,7 @@ def build(outdir):
     <p class="role">{inline(role)}</p>
     <p class="dept">{inline(dept)}</p>
     <p class="contact">{inline(contact)}</p>
-    <p class="actions">{pdf_btn}<span class="stat">{r.npubs} publications</span><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">Dark mode</button></p>
+    <p class="actions">{pdf_btn}<a class="stat" href="#publications">{r.npubs} publications</a><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode">Dark mode</button></p>
   </div>
 </header>
 <div class="wrap layout">
