@@ -6,7 +6,7 @@ Build: `make` (XeLaTeX via latexmk) → `ManosAthanassoulisCV-EN.pdf`, which is 
 - `athcv.sty`: **all** look & feel (fonts, margins, spacing, header/footer, macros). Content files never contain raw formatting such as `\vspace`, `\hspace` or font sizes.
 - `sections/*.tex`: one file per CV section, using only the macros below.
 - `tools/build_html.py` + `tools/cv.css`: render the same sources as the web CV, published to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`. If you add or change a macro in `athcv.sty`, mirror it in `build_html.py`. Check with `python3 tools/build_html.py` (→ `site/`, git-ignored).
-- Git: repo `BU-DiSC/manos-cv`. The `.githooks/pre-commit` hook (enabled via `git config core.hooksPath .githooks`) rebuilds and stages the PDF whenever sources change. The PDF is committed because CI has no MS Garamond. `fonts/` holds local copies of MS Garamond and is git-ignored: it is not redistributable, so never commit it.
+- Git: repo `BU-DiSC/manos-cv`. The `.githooks/pre-commit` hook (enabled via `git config core.hooksPath .githooks`) rebuilds and stages the PDF whenever sources change (the committed PDF is the local/offline copy). CI also rebuilds the PDF from source on every push and publishes that build to Pages; it reads the fonts from the **private** repo `BU-DiSC/cv-fonts` via the read-only deploy key in secret `CV_FONTS_DEPLOY_KEY`. `fonts/` holds local copies of MS Garamond and Tahoma and is git-ignored: they are not redistributable, so never commit them to this (public) repo.
 
 ## Conventions when updating content
 - Entries are **newest first** in every section. Insert new items at the top of their list or year.
@@ -57,4 +57,4 @@ Example:
 ```
 
 ## Fonts
-Garamond (Monotype, as shipped with MS Word) is loaded from `fonts/` if present, otherwise from Word's bundled fonts in `/Applications/Microsoft Word.app/Contents/Resources/DFonts/`. If neither exists (e.g. Overleaf), EB Garamond is used and a warning is printed. The header and footer use Tahoma (a macOS system font).
+Garamond (Monotype, as shipped with MS Word) is loaded from `fonts/` if present, otherwise from Word's bundled fonts in `/Applications/Microsoft Word.app/Contents/Resources/DFonts/`. If neither exists (e.g. Overleaf), EB Garamond is used and a warning is printed. The header and footer use Tahoma, loaded from `fonts/` if present, otherwise as a system font. Font files are referenced by exact lowercase names (`GARA.ttf`, `tahoma.ttf`, …) because Linux CI is case-sensitive.

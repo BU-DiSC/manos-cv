@@ -20,17 +20,20 @@
 \RequirePackage{fontspec}
 \defaultfontfeatures{Ligatures=TeX}
 \newcommand*\cv@wordfonts{/Applications/Microsoft Word.app/Contents/Resources/DFonts/}
-\IfFileExists{fonts/GARA.TTF}{%
-  \setmainfont{GARA.TTF}[Path=fonts/, BoldFont=GARABD.TTF,
-    ItalicFont=GARAIT.TTF, BoldItalicFont=GARABDIT.TTF]%
-}{\IfFileExists{\cv@wordfonts GARA.TTF}{%
-  \setmainfont{GARA.TTF}[Path=\cv@wordfonts, BoldFont=GARABD.TTF,
-    ItalicFont=GARAIT.TTF, BoldItalicFont=GARABDIT.TTF]%
+% File names are lowercase .ttf exactly as Word ships them (Linux CI is case-sensitive).
+\IfFileExists{fonts/GARA.ttf}{%
+  \setmainfont{GARA.ttf}[Path=fonts/, BoldFont=GARABD.ttf,
+    ItalicFont=GARAIT.ttf, BoldItalicFont=GARABDIT.ttf]%
+}{\IfFileExists{\cv@wordfonts GARA.ttf}{%
+  \setmainfont{GARA.ttf}[Path=\cv@wordfonts, BoldFont=GARABD.ttf,
+    ItalicFont=GARAIT.ttf, BoldItalicFont=GARABDIT.ttf]%
 }{%
   \PackageWarning{athcv}{MS Garamond not found, using EB Garamond}%
   \setmainfont{EB Garamond}%
 }}
-\IfFontExistsTF{Tahoma}{\newfontfamily\tahoma{Tahoma}}{\let\tahoma\sffamily}
+\IfFileExists{fonts/tahoma.ttf}{%
+  \newfontfamily\tahoma{tahoma.ttf}[Path=fonts/, BoldFont=tahomabd.ttf]%
+}{\IfFontExistsTF{Tahoma}{\newfontfamily\tahoma{Tahoma}}{\let\tahoma\sffamily}}
 
 % Word's single line spacing for Garamond 11pt is ~12.3pt
 \RequirePackage[fontsize=11pt]{scrextend}
