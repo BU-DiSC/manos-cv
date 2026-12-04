@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history, for the source-commit date below
 
       # MS Garamond + Tahoma are licensed and not redistributable, so they live
       # in the private repo BU-DiSC/cv-fonts, read with a read-only deploy key.
@@ -40,7 +42,8 @@ jobs:
       - name: Build PDF
         run: |
           # "Last update" = date of the latest commit that touched the CV sources
-          export SOURCE_DATE_EPOCH=$(git log -1 --format=%ct -- cv.tex athcv.sty sections)
+          SOURCE_DATE_EPOCH=$(git log -1 --format=%ct -- cv.tex athcv.sty sections)
+          export SOURCE_DATE_EPOCH=${SOURCE_DATE_EPOCH:-$(date +%s)}
           export FORCE_SOURCE_DATE=1
           # Drop the committed copy so make always rebuilds from source
           rm -f ManosAthanassoulisCV-EN.pdf
